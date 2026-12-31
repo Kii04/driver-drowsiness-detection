@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+data/
+outputs/logged.db
+outputs/*.db
+*.mp4
+.env
+backup_before_dashboard/
+*.bak
+*.npz

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Fleet Control sign in · Driver Fatigue Monitor{% endblock %}
+{% block page %}login{% endblock %}
+{% block bodyclass %}portal-admin{% endblock %}
+{% block header %}{% endblock %}
+{% block content %}
+<div class="adm-wrap">
+  <div class="adm-panel">
+    <div class="adm-brand"><span class="adm-mark"></span>FLEET CONTROL</div>
+    <h1>Administrator sign in</h1>
+    <p class="adm-sub">Driver Fatigue Monitor · restricted to authorised fleet administrators</p>
+    {% if error %}<div class="flash error">{{ error }}{% if 'driver portal' in error %} <a href="{{ url_for('login_driver') }}">Go to the driver portal</a>{% endif %}</div>{% endif %}
+    {% if no_admin %}<div class="flash error">No admin account exists yet. Stop the server and run<br><code>python 08_cloud_server.py add-user --username admin --role admin</code></div>{% endif %}
+    <form method="post" action="{{ url_for('login_admin') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label>Admin ID<input name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="adm-btn">Access dashboard</button>
+    </form>
+    <p class="adm-foot"><a href="{{ url_for('login_driver') }}">Driver? Use the driver portal</a></p>
+  </div>
+  <div class="adm-side" aria-hidden="true">
+    <div class="adm-stat"><span>EDGE</span>Raspberry Pi detection</div>
+    <div class="adm-stat"><span>CLOUD</span>Behaviour records every 10 s</div>
+    <div class="adm-stat"><span>AI</span>LSTM fatigue-risk forecast</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{
+  "protocol": "leave-one-driver-out",
+  "history_min": 5,
+  "horizon_min": 5,
+  "label": ">= 3 drowsy records (1 min) in the next 5 min",
+  "epochs": 20,
+  "seeds": 5,
+  "sequences": 202,
+  "pooled_auc": 0.5677308024158758,
+  "pooled_persistence_auc": 0.3958872591314352,
+  "pooled_early_warning_auc": 0.30833333333333335,
+  "pooled_early_warning_cases": 29,
+  "pooled_mae": 0.16178841888904572,
+  "target_auc": 0.85,
+  "folds": [
+    {
+      "test_driver": "D01",
+      "sequences": 67,
+      "positive_share": 1.0,
+      "auc": null,
+      "persistence_auc": null,
+      "early_warning_auc": null,
+      "early_warning_cases": 0,
+      "mae": 0.10251893848180771
+    },
+    {
+      "test_driver": "D02",
+      "sequences": 68,
+      "positive_share": 0.853,
+      "auc": 0.6413793103448276,
+      "persistence_auc": 0.4672413793103448,
+      "early_warning_auc": null,
+      "early_warning_cases": 0,
+      "mae": 0.21800129115581512
+    },
+    {
+      "test_driver": "D03",
+      "sequences": 67,
+      "positive_share": 0.866,
+      "auc": 0.5153256704980843,
+      "persistence_auc": 0.4406130268199234,
+      "early_warning_auc": 0.30833333333333335,
+      "early_warning_cases": 29,
+      "mae": 0.16400599479675293
+    }
+  ]
+}

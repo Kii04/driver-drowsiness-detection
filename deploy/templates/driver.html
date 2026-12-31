@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Driver {{ driver }} · Driver Fatigue Monitor{% endblock %}
+{% block page %}driver{% endblock %}
+{% block bodyclass %}{{ "admin-ui" if admin_view else "driver-ui" }}{% endblock %}
+{% block content %}
+{% if admin_view %}<a class="back" href="{{ url_for('admin_page') }}">&larr; Fleet overview</a>{% endif %}
+<h1>{{ 'Driver ' ~ driver if admin_view else 'My driving' }}</h1>
+<div id="empty" class="card" hidden><p>No driving records yet for driver ID <b>{{ driver }}</b>.</p></div>
+<div id="content">
+<div class="stats">
+  <div class="card stat"><div class="sub">Fatigue risk, next 5 min</div><div class="num" id="risk">-</div></div>
+  <div class="card stat"><div class="sub">Driving time</div><div class="num" id="minutes">-</div></div>
+  <div class="card stat"><div class="sub">Sessions</div><div class="num" id="sessions">-</div></div>
+  <div class="card stat"><div class="sub">Alerts per driving hour</div><div class="num" id="rate">-</div></div>
+</div>
+<section class="card"><h2>Recommendation</h2><p id="advice">-</p><p class="risk-note" id="model-note"></p></section>
+
+<section class="card">
+  <div class="row"><h2>Eye openness during a session</h2>
+    <label class="pick">Session <select id="session-pick"></select></label></div>
+  <div class="legend"><span><i class="key ear"></i>EAR</span><span><i class="key th"></i>Personal threshold</span><span><i class="dot"></i>Drowsiness alert</span></div>
+  <div class="chart"><svg id="trend" viewBox="0 0 960 260" role="img" aria-label="EAR against personal threshold during the session"></svg></div>
+</section>
+
+  <section class="card"><h2>Alerts by hour of day</h2><div class="chart"><svg id="hours" viewBox="0 0 960 200" role="img" aria-label="Alerts by hour of day"></svg></div></section>
+  <section class="card"><h2>Sessions</h2><div class="wrap tall"><table>
+    <thead><tr><th>Start</th><th class="r">Minutes</th><th class="r">Alerts</th><th class="r">PERCLOS</th><th class="r">Longest closure (s)</th></tr></thead>
+    <tbody id="session-rows"></tbody></table></div></section>
+
+<section class="card"><h2>Fatigue incident log</h2><div class="wrap tall"><table>
+  <thead><tr><th>Time</th><th>Session</th><th class="r">PERCLOS</th><th class="r">Longest closure (s)</th><th class="r">Alerts</th></tr></thead>
+  <tbody id="events"></tbody></table></div></section>
+</div>
+{% endblock %}

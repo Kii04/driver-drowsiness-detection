@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Driver Fatigue Monitor{% endblock %}
+{% block page %}login{% endblock %}
+{% block bodyclass %}portal-choose{% endblock %}
+{% block header %}{% endblock %}
+{% block content %}
+<div class="choose">
+  <p class="choose-kicker">DRIVER FATIGUE MONITOR</p>
+  <h1>Who is signing in?</h1>
+  {% if no_admin %}<div class="flash error">No admin account exists yet. Stop the server and run<br><code>python 08_cloud_server.py add-user --username admin --role admin</code></div>{% endif %}
+  <input type="hidden" value="{{ csrf_token() }}">
+  <div class="choose-grid">
+    <a class="choice driver" href="{{ url_for('login_driver') }}">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/><path d="M8 22h11M29 22h11M24 29v12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <strong>I'm a driver</strong>
+      <span>See your alertness history, alerts and rest advice.</span>
+    </a>
+    <a class="choice admin" href="{{ url_for('login_admin') }}">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M14 27l7-7 5 4 8-9M17 40h14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <strong>Fleet Control</strong>
+      <span>Administrators: monitor every driver and manage accounts.</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

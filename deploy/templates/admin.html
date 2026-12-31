@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Fleet Control · Driver Fatigue Monitor{% endblock %}
+{% block page %}admin{% endblock %}
+{% block bodyclass %}admin-ui{% endblock %}
+{% block content %}
+<div class="row"><h1>Fleet overview</h1><span class="sub" id="updated"></span></div>
+<div class="stats">
+  <div class="card stat"><div class="sub">Drivers</div><div class="num" id="t-drivers">-</div></div>
+  <div class="card stat"><div class="sub">Sessions</div><div class="num" id="t-sessions">-</div></div>
+  <div class="card stat"><div class="sub">Driving time</div><div class="num" id="t-hours">-</div></div>
+  <div class="card stat"><div class="sub">Drowsiness alerts</div><div class="num" id="t-alerts">-</div></div>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="overview">Overview</button>
+  <button role="tab" data-tab="drivers">Drivers <span class="count" id="n-drivers"></span></button>
+  <button role="tab" data-tab="incidents">Incidents <span class="count" id="n-events"></span></button>
+  <button role="tab" data-tab="accounts">Accounts &amp; data</button>
+</nav>
+
+<div class="tab-panel" data-panel="overview">
+  <section class="card">
+    <div class="row"><h2>Needs attention: highest fatigue risk</h2><button class="link" data-goto="drivers">See all drivers &rarr;</button></div>
+    <div class="wrap"><table>
+      <thead><tr><th>Driver</th><th>Fatigue risk, next 5 min</th><th class="r">Alerts per hour</th><th class="r">Recent PERCLOS</th><th>Last seen</th><th></th></tr></thead>
+      <tbody id="attention"></tbody></table></div>
+    <p class="sub" id="model-note"></p>
+  </section>
+  <section class="card"><h2>Alerts by hour of day, all drivers</h2><div class="chart"><svg id="hours" viewBox="0 0 960 200" role="img" aria-label="Alerts by hour of day for all drivers"></svg></div></section>
+</div>
+
+<div class="tab-panel" data-panel="drivers" hidden>
+  <section class="card">
+    <div class="toolbar">
+      <input type="search" id="driver-search" placeholder="Search driver ID" aria-label="Search driver ID">
+      <select id="driver-filter" aria-label="Filter drivers">
+        <option value="all">All drivers</option><option value="high">High risk</option>
+        <option value="device">Live devices only</option><option value="replay">Replayed benchmark only</option>
+      </select>
+      <select id="driver-sort" aria-label="Sort drivers">
+        <option value="rate">Sort: alerts per hour</option><option value="risk">Sort: fatigue risk</option>
+        <option value="recent">Sort: last seen</option><option value="name">Sort: driver ID</option>
+      </select>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Driver</th><th class="r">Sessions</th><th class="r">Hours</th><th class="r">Alerts</th><th class="r">Alerts per hour</th><th class="r">Recent PERCLOS</th><th>Fatigue risk</th><th>Last seen</th><th></th></tr></thead>
+      <tbody id="fleet"><tr><td colspan="9" class="sub">Loading…</td></tr></tbody>
+    </table></div>
+    <div class="pager" id="fleet-pager"></div>
+  </section>
+</div>
+
+<div class="tab-panel" data-panel="incidents" hidden>
+  <section class="card"><h2>Recent fatigue incidents, newest first</h2><div class="wrap"><table>
+    <thead><tr><th>Time</th><th>Driver</th><th class="r">PERCLOS</th><th class="r">Longest closure (s)</th><th class="r">Alerts</th></tr></thead>
+    <tbody id="events"></tbody></table></div>
+    <div class="pager" id="events-pager"></div></section>
+</div>
+
+<div class="tab-panel" data-panel="accounts" hidden id="accounts">
+  <section class="card">
+    <h2>Accounts</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Username</th><th>Role</th><th>Driver ID</th><th></th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr><td>{{ u.username }}</td><td>{{ u.role|capitalize }}</td><td>{{ u.driver or '–' }}</td>
+          <td class="r">{% if u.username != user.username %}<form method="post" action="{{ url_for('delete_user', username=u.username) }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link danger">Delete</button></form>{% else %}<span class="sub">You</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <h3>Create an account</h3>
+    <form method="post" action="{{ url_for('create_user') }}" class="grid-form">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label>Username<input name="username" required></label>
+      <label>Password<input name="password" type="password" minlength="8" required></label>
+      <label>Role<select name="role"><option value="driver">Driver</option><option value="admin">Admin</option></select></label>
+      <label>Driver ID<input name="driver" placeholder="e.g. P01 or UTA-10"></label>
+      <button class="primary">Create</button>
+    </form>
+    <p class="sub">A driver account only shows data recorded under its driver ID. Leave Driver ID empty for admins.</p>
+  </section>
+  <section class="card">
+    <h2>Data</h2>
+    <p class="sub" id="sources">-</p>
+    <form method="post" action="{{ url_for('delete_replay') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="secondary">Remove replayed benchmark data</button></form>
+  </section>
+</div>
+{% endblock %}

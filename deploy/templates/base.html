@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Driver Fatigue Monitor{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}" data-page="{% block page %}{% endblock %}" data-driver="{{ driver|default('') }}">
+{% block header %}<header class="top">
+  <div class="brand">Driver Fatigue Monitor</div>
+  {% if user %}
+  <div class="who">
+    <span>{{ user.username }} &middot; {{ 'Admin' if user.role == 'admin' else 'Driver ' ~ user.driver }}</span>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link">Log out</button></form>
+  </div>
+  {% endif %}
+</header>{% endblock %}
+<main class="{% block mainclass %}{% endblock %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for kind, text in messages %}<div class="flash {{ kind }}">{{ text }}</div>{% endfor %}
+  {% endwith %}
+  <div id="replay-note" class="note" hidden>This view includes <b>replayed benchmark data</b> (UTA-RLDD) standing in for the Raspberry Pi. Dates and times of day are simulated, so do not report time-of-day patterns from it.</div>
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

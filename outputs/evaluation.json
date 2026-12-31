@@ -1,0 +1,179 @@
+{
+  "test_subjects": [
+    "UTA-RLDD/23",
+    "UTA-RLDD/26",
+    "UTA-RLDD/27",
+    "UTA-RLDD/34",
+    "UTA-RLDD/35",
+    "UTA-RLDD/37",
+    "UTA-RLDD/45"
+  ],
+  "test_windows": 8627,
+  "variants": {
+    "adaptive_plus_eye": {
+      "accuracy": 0.8088559174684131,
+      "precision": 0.8919553728714034,
+      "recall": 0.7034035656401945,
+      "f1": 0.786537216828479,
+      "false_alarm_rate": 0.08542246982358404,
+      "missed_detection_rate": 0.2965964343598055,
+      "tn": 3940,
+      "fp": 368,
+      "fn": 1281,
+      "tp": 3038
+    },
+    "adaptive": {
+      "accuracy": 0.7491596151617016,
+      "precision": 0.902803738317757,
+      "recall": 0.5591572123176661,
+      "f1": 0.6905919359450958,
+      "false_alarm_rate": 0.060352831940575676,
+      "missed_detection_rate": 0.44084278768233387,
+      "tn": 4048,
+      "fp": 260,
+      "fn": 1904,
+      "tp": 2415
+    },
+    "fixed": {
+      "accuracy": 0.6151617016344036,
+      "precision": 0.5777189979772833,
+      "recall": 0.8596897429960639,
+      "f1": 0.6910478317513493,
+      "false_alarm_rate": 0.6299907149489322,
+      "missed_detection_rate": 0.1403102570039361,
+      "tn": 1594,
+      "fp": 2714,
+      "fn": 606,
+      "tp": 3713
+    }
+  },
+  "by_dataset": {
+    "UTA-RLDD": {
+      "accuracy": 0.7491596151617016,
+      "precision": 0.902803738317757,
+      "recall": 0.5591572123176661,
+      "f1": 0.6905919359450958,
+      "false_alarm_rate": 0.060352831940575676,
+      "missed_detection_rate": 0.44084278768233387,
+      "tn": 4048,
+      "fp": 260,
+      "fn": 1904,
+      "tp": 2415
+    }
+  },
+  "by_subject": {
+    "UTA-RLDD/23": {
+      "accuracy": 0.5162748643761302,
+      "precision": 0.6608695652173913,
+      "recall": 0.13286713286713286,
+      "f1": 0.22125181950509462,
+      "false_alarm_rate": 0.07303370786516854,
+      "missed_detection_rate": 0.8671328671328671,
+      "tn": 495,
+      "fp": 39,
+      "fn": 496,
+      "tp": 76
+    },
+    "UTA-RLDD/26": {
+      "accuracy": 0.8398406374501992,
+      "precision": 0.997867803837953,
+      "recall": 0.7005988023952096,
+      "f1": 0.8232189973614775,
+      "false_alarm_rate": 0.0017035775127768314,
+      "missed_detection_rate": 0.2994011976047904,
+      "tn": 586,
+      "fp": 1,
+      "fn": 200,
+      "tp": 468
+    },
+    "UTA-RLDD/27": {
+      "accuracy": 0.5098522167487685,
+      "precision": 0.4583333333333333,
+      "recall": 0.05583756345177665,
+      "f1": 0.09954751131221719,
+      "false_alarm_rate": 0.06220095693779904,
+      "missed_detection_rate": 0.9441624365482234,
+      "tn": 588,
+      "fp": 39,
+      "fn": 558,
+      "tp": 33
+    },
+    "UTA-RLDD/34": {
+      "accuracy": 0.6381679389312978,
+      "precision": 1.0,
+      "recall": 0.18696397941680962,
+      "f1": 0.315028901734104,
+      "false_alarm_rate": 0.0,
+      "missed_detection_rate": 0.8130360205831904,
+      "tn": 727,
+      "fp": 0,
+      "fn": 474,
+      "tp": 109
+    },
+    "UTA-RLDD/35": {
+      "accuracy": 0.8405560098119379,
+      "precision": 0.839258114374034,
+      "recall": 0.8564668769716088,
+      "f1": 0.8477751756440282,
+      "false_alarm_rate": 0.1765704584040747,
+      "missed_detection_rate": 0.14353312302839116,
+      "tn": 485,
+      "fp": 104,
+      "fn": 91,
+      "tp": 543
+    },
+    "UTA-RLDD/37": {
+      "accuracy": 0.9311926605504587,
+      "precision": 0.9746621621621622,
+      "recall": 0.8849693251533742,
+      "f1": 0.927652733118971,
+      "false_alarm_rate": 0.022865853658536585,
+      "missed_detection_rate": 0.11503067484662577,
+      "tn": 641,
+      "fp": 15,
+      "fn": 75,
+      "tp": 577
+    },
+    "UTA-RLDD/45": {
+      "accuracy": 0.9403479701739851,
+      "precision": 0.9076005961251863,
+      "recall": 0.9838449111470113,
+      "f1": 0.9441860465116279,
+      "false_alarm_rate": 0.1054421768707483,
+      "missed_detection_rate": 0.01615508885298869,
+      "tn": 526,
+      "fp": 62,
+      "fn": 10,
+      "tp": 609
+    }
+  },
+  "low_vigilant_flagged_as_drowsy": 0.3464655560558307,
+  "adaptive_validation": {
+    "adaptive_threshold": {
+      "perclos_cutoff": 0.07222222222222222,
+      "accuracy": 0.7964529964066304,
+      "precision": 0.8629283489096573,
+      "recall": 0.7054873813382727,
+      "f1": 0.7763057324840764,
+      "false_alarm_rate": 0.11234911792014857,
+      "missed_detection_rate": 0.29451261866172723,
+      "tn": 3824,
+      "fp": 484,
+      "fn": 1272,
+      "tp": 3047
+    },
+    "fixed_threshold": {
+      "perclos_cutoff": 0.3333333333333333,
+      "accuracy": 0.5110698968355164,
+      "precision": 0.5243843553838725,
+      "recall": 0.25144709423477657,
+      "f1": 0.339906103286385,
+      "false_alarm_rate": 0.228644382544104,
+      "missed_detection_rate": 0.7485529057652235,
+      "tn": 3323,
+      "fp": 985,
+      "fn": 3233,
+      "tp": 1086
+    }
+  }
+}

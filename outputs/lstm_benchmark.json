@@ -1,0 +1,67 @@
+{
+  "data": "UTA-RLDD benchmark sessions, all video orders, true labels",
+  "stage2_model": "adaptive",
+  "seq_len_minutes": 5.0,
+  "horizon_minutes": 5.0,
+  "epochs_run": 8,
+  "target_auc": 0.85,
+  "subjects": {
+    "train": 34,
+    "val": 7,
+    "test": 7
+  },
+  "val": {
+    "sequences": 1740,
+    "positive_share": 0.48620688915252686,
+    "lstm_auc": 0.6620449701450701,
+    "lstm_mae": 0.4322413206100464,
+    "lstm_accuracy_at_0.5": 0.5839080459770115,
+    "persistence_auc": 0.5606519163744639,
+    "early_warning_sequences": 894,
+    "early_warning_positive_share": 0.3120805323123932,
+    "lstm_auc_early_warning": 0.5528076463560335,
+    "persistence_auc_early_warning": 0.464486988955911
+  },
+  "test": {
+    "sequences": 1830,
+    "positive_share": 0.47377049922943115,
+    "lstm_auc": 0.6798876779958822,
+    "lstm_mae": 0.43686890602111816,
+    "lstm_accuracy_at_0.5": 0.6371584699453552,
+    "persistence_auc": 0.6036511238787861,
+    "early_warning_sequences": 963,
+    "early_warning_positive_share": 0.2886812090873718,
+    "lstm_auc_early_warning": 0.5447959880270965,
+    "persistence_auc_early_warning": 0.4688914561781232
+  },
+  "test_per_subject": {
+    "UTA-RLDD/23": {
+      "lstm_auc": 0.36947693307342433,
+      "lstm_mae": 0.5210210680961609
+    },
+    "UTA-RLDD/26": {
+      "lstm_auc": 0.6503601180145783,
+      "lstm_mae": 0.4560606777667999
+    },
+    "UTA-RLDD/27": {
+      "lstm_auc": 0.6208575765241588,
+      "lstm_mae": 0.48619818687438965
+    },
+    "UTA-RLDD/34": {
+      "lstm_auc": 0.517595080611823,
+      "lstm_mae": 0.472934365272522
+    },
+    "UTA-RLDD/35": {
+      "lstm_auc": 0.8739281210592686,
+      "lstm_mae": 0.33561983704566956
+    },
+    "UTA-RLDD/37": {
+      "lstm_auc": 0.842032967032967,
+      "lstm_mae": 0.38179174065589905
+    },
+    "UTA-RLDD/45": {
+      "lstm_auc": 0.8667459845330161,
+      "lstm_mae": 0.4093472361564636
+    }
+  }
+}
