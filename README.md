@@ -1,6 +1,6 @@
 # Driver Drowsiness Detection: code, step by step
 
-Implements Chapter 3 of the proposal, with the image and video pipeline from the Chapter 3 amendment.
+Implements Chapter 3 of the proposal, with the image and video pipeline 
 
 ```
 IMAGES -> Stage 1: eye-state SVM --------+
